@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gourmet Delights Restaurant</title>
+    <meta name="description" content="Enjoy delicious meals, fast food, drinks and desserts at Gourmet Delights Restaurant">
+    <!-- Open Graph / Social Sharing Meta Tags -->
+    <meta property="og:title" content="Gourmet Delights Restaurant">
+    <meta property="og:description" content="Enjoy delicious meals, fast food, drinks and desserts at Gourmet Delights Restaurant">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="assets/images/restaurant-social.jpg">
+    <meta property="og:url" content="https://yourdomain.com">
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gourmet Delights Restaurant">
+    <meta name="twitter:description" content="Enjoy delicious meals, fast food, drinks and desserts at Gourmet Delights Restaurant">
+    <meta name="twitter:image" content="assets/images/restaurant-social.jpg">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Design Tokens */
+        :root {
+            --bg: #fdf6e3;
+            --surface: #ffffff;
+            --primary: #8a5a44;
+            --accent: #d4a76a;
+            --muted: #6b7280;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --text: #333333;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        /* Base Styles */
+        body {
+            font-family: 'Lora', Arial, serif;
+            color: var(--text);
+            background: var(--bg);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Typography Scale */
+        h1 { font-size: 3rem; font-weight: 700; margin-bottom: 1.5rem; }
+        h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1.25rem; }
+        h3 { font-size: 2rem; font-weight: 600; margin-bottom: 1rem; }
+        h4 { font-size: 1.75rem; font-weight: 600; margin-bottom: 0.75rem; }
+        p { margin-bottom: 1rem; line-height: 1.6; }
+        small { font-size: 0.875rem; color: var(--muted); }
+        
+        /* Spacing System */
+        .section-spacing { padding: 4rem 0; }
+        .element-spacing { margin-bottom: 2rem; }
+        
+        /* Decorative background image */
+        .bg-decorative {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+        
+        .bg-decorative img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.12));
+        }
+        
+        /* Header styling */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px var(--shadow);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: var(--text);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-link:hover, .nav-link:focus {
+            color: var(--primary);
+        }
+        
+        /* Dropdown Styles */
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-radius: var(--border-radius);
+            padding: 0.5rem;
+            min-width: 220px;
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+        
+        .dropdown-item {
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .dropdown-item:hover, .dropdown-item:focus {
+            background-color: rgba(138, 90, 68, 0.1);
+            transform: translateX(5px);
+        }
+        
+        /* Hero section */
+        .hero {
+            padding: 6rem 0;
+            text-align: center;
+            background: url('https://i.postimg.cc/kGKmvr1w/Whats-App-Image-2025-09-17-at-20.jpg') center/cover no-repeat;
+            color: white;
+            margin-bottom: 3rem;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+        }
+        
+        .hero .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Button Styles */
+        .btn {
+            border-radius: var(--border-radius);
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+        }
+        
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: #6d4635;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-secondary:hover, .btn-secondary:focus {
+            background-color: rgba(138, 90, 68, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary:active {
+            transform: scale(0.98);
+        }
+        
+        /* Category sections */
+        .category-section {
+            margin-bottom: 4rem;
+            padding: 3rem 0;
+            position: relative;
+        }
+        
+        .category-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+            padding-bottom: 0.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .category-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50%;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        /* Product cards grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .product-card {
+            border: none;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: transform 0.18s, box-shadow 0.18s;
+            box-shadow: 0 10px 20px var(--shadow);
+            background-color: var(--surface);
+            transform: translateY(-6px);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+        }
+        
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .card-img-top {
+            transform: scale(1.05);
+        }
+        
+        .placeholder-img {
+            background: linear-gradient(45deg, #f3f4f6, #e5e7eb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 200px;
+            position: relative;
+        }
+        
+        .placeholder-img::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.3) 10px,
+                rgba(255,255,255,0.3) 20px
+            );
+        }
+        
+        .placeholder-img i {
+            font-size: 3rem;
+            color: #9ca3af;
+            z-index: 1;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .card-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-text {
+            color: var(--muted);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Add to cart button */
+        .btn-add {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-add:hover {
+            background-color: #6d4635;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .btn-add:active {
+            transform: scale(0.98);
+        }
+        
+        /* Ripple effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+        }
+        
+        @keyframes ripple {
+            to {
+                transform: scale(2.5);
+                opacity: 0;
+            }
+        }
+        
+        /* Subcategory page styles */
+        .breadcrumb {
+            background-color: transparent;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+        
+        .breadcrumb-item a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .filter-section {
+            background-color: var(--surface);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+        
+        /* Subcategory list page */
+        .subcategory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .subcategory-card {
+            border: none;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: transform 0.18s, box-shadow 0.18s;
+            box-shadow: 0 10px 20px var(--shadow);
+            background-color: var(--surface);
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .subcategory-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            color: inherit;
+        }
+        
+        .subcategory-card img {
+            height: 160px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .subcategory-card .card-body {
+            padding: 1.25rem;
+            text-align: center;
+        }
+        
+        .subcategory-card .card-title {
+            margin-bottom: 0;
+            font-size: 1.1rem;
+        }
+        
+        /* Welcome section image styling */
+        .welcome-image {
+            filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.15));
+            max-height: 400px;
+            width: auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-radius: 12px;
+        }
+        
+        /* Menu page styling */
+        .menu-page {
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .menu-image {
+            max-width: 100%;
+            height: auto;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #2d3748;
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-title {
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+        
+        .footer-links a {
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent);
+        }
+        
+        /* Utility classes */
+        .text-primary { color: var(--primary) !important; }
+        .text-accent { color: var(--accent) !important; }
+        .bg-surface { background-color: var(--surface); }
+        
+        /* Category card hover effect */
+        .category-card {
+            transition: all 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            h3 { font-size: 1.75rem; }
+            
+            .hero { padding: 4rem 0; }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+            
+            .subcategory-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .navbar-nav .dropdown-menu {
+                position: static;
+                float: none;
+                width: 100%;
+                margin-top: 0.5rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .subcategory-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            text-decoration: none;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+        
+        /* Focus styles for keyboard navigation */
+        button:focus, 
+        a:focus, 
+        .dropdown-item:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" data-page="home">
+                <img src="https://i.supaimg.com/1a0471ec-a608-4a84-81bd-530ecceb9a5d.png" alt="Gourmet Delights Logo" height="40" class="me-2">
+                Gourmet Delights
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-category="Fast Food & Meals">Fast Food & Meals</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-category="Main Dishes">Main Dishes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-category="Drinks">Drinks</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-category="Extra">Extra</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-category="Desserts">Desserts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-category="Soups">Soups</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+        <!-- Home/Landing Page Content -->
+        <div id="home-page">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container">
+                    <h1 class="display-4 fw-bold mb-3">Gourmet Delights</h1>
+                    <p class="lead mb-4">Savor the flavor of perfection in every bite</p>
+                    <button class="btn btn-primary btn-lg" id="view-menu-btn">View Our Menu</button>
+                </div>
+            </section>
+
+            <!-- Decorative Background -->
+            <div class="bg-decorative">
+                <img src="assets/images/decorative-3.png" alt="Decorative food image" loading="lazy">
+            </div>
+
+            <!-- Intro Section -->
+            <section class="section-spacing">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-lg-6">
+                            <h2 class="display-5 fw-bold mb-3">Welcome</h2>
+                            <h3 class="mb-4">To <span class="fw-bold">Gourmet Delights</span></h3>
+                            <p class="lead mb-4">Experience culinary excellence with our diverse menu crafted from the finest ingredients. From savory fast food to exquisite main dishes, refreshing drinks, and delightful desserts, we have something for every palate.</p>
+                            <p>Our chefs combine traditional recipes with modern techniques to create unforgettable dining experiences.</p>
+                        </div>
+                        <div class="col-lg-6 text-center">
+                            <img src="https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png" alt="Restaurant food" class="welcome-image img-fluid" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Categories Section -->
+            <section class="section-spacing bg-surface">
+                <div class="container">
+                    <h2 class="text-center mb-5">Our Menu Categories</h2>
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 border-0 shadow-sm category-card">
+                                <img src="https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png" class="card-img-top" alt="Fast food category" loading="lazy">
+                                <div class="card-body text-center">
+                                    <h3>Fast Food & Meals</h3>
+                                    <p>Quick, delicious meals for when you're on the go or craving something satisfying.</p>
+                                    <a href="#" class="btn btn-primary" data-category="Fast Food & Meals">Explore</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 border-0 shadow-sm category-card">
+                                <img src="https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png" class="card-img-top" alt="Main dishes category" loading="lazy">
+                                <div class="card-body text-center">
+                                    <h3>Main Dishes</h3>
+                                    <p>Hearty, flavorful dishes that form the centerpiece of a memorable meal.</p>
+                                    <a href="#" class="btn btn-primary" data-category="Main Dishes">Explore</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 border-0 shadow-sm category-card">
+                                <img src="https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png" class="card-img-top" alt="Drinks category" loading="lazy">
+                                <div class="card-body text-center">
+                                    <h3>Drinks</h3>
+                                    <p>Refreshing beverages from coffees and teas to fresh juices and smoothies.</p>
+                                    <a href="#" class="btn btn-primary" data-category="Drinks">Explore</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 border-0 shadow-sm category-card">
+                                <img src="https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png" class="card-img-top" alt="Extras category" loading="lazy">
+                                <div class="card-body text-center">
+                                    <h3>Extras</h3>
+                                    <p>Perfect sides and additions to complement your main course.</p>
+                                    <a href="#" class="btn btn-primary" data-category="Extra">Explore</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 border-0 shadow-sm category-card">
+                                <img src="https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png" class="card-img-top" alt="Desserts category" loading="lazy">
+                                <div class="card-body text-center">
+                                    <h3>Desserts</h3>
+                                    <p>Sweet endings to your meal with our selection of decadent desserts and treats.</p>
+                                    <a href="#" class="btn btn-primary" data-category="Desserts">Explore</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 border-0 shadow-sm category-card">
+                                <img src="https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png" class="card-img-top" alt="Soups category" loading="lazy">
+                                <div class="card-body text-center">
+                                    <h3>Soups</h3>
+                                    <p>Warm and comforting soups made with fresh ingredients and traditional recipes.</p>
+                                    <a href="#" class="btn btn-primary" data-category="Soups">Explore</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Menu Page Content (initially hidden) -->
+        <div id="menu-page" class="d-none">
+            <section class="menu-page">
+                <div class="container">
+                    <h1 class="mb-4">Our Menu</h1>
+                    <img src="https://i.supaimg.com/20852936-fcbc-4cd4-82df-a3dc66f57d61.jpg" alt="Gourmet Delights Menu" class="menu-image">
+                    <div class="mt-4">
+                        <button class="btn btn-primary btn-lg" id="back-to-home-btn">Back to Home</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Subcategory List Page Content (initially hidden) -->
+        <div id="subcategory-list-page" class="d-none">
+            <section class="section-spacing">
+                <div class="container">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="#" data-page="home">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page" id="breadcrumb-category-list"></li>
+                        </ol>
+                    </nav>
+
+                    <h1 id="category-title" class="category-title"></h1>
+                    <p class="lead" id="category-description"></p>
+
+                    <div class="subcategory-grid" id="subcategory-list">
+                        <!-- Subcategories will be dynamically inserted here -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Subcategory Page Content (initially hidden) -->
+        <div id="subcategory-page" class="d-none">
+            <section class="section-spacing">
+                <div class="container">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="#" data-page="home">Home</a></li>
+                            <li class="breadcrumb-item"><a href="#" id="breadcrumb-category"></a></li>
+                            <li class="breadcrumb-item active" aria-current="page" id="breadcrumb-subcategory"></li>
+                        </ol>
+                    </nav>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h1 id="subcategory-title"></h1>
+                        <div class="d-flex">
+                            <div class="dropdown me-2">
+                                <button class="btn btn-secondary dropdown-toggle" type="button" id="filterDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-filter me-1"></i> Filters
+                                </button>
+                                <ul class="dropdown-menu" aria-labelledby="filterDropdown">
+                                    <li><a class="dropdown-item" href="#" data-filter="all">All Items</a></li>
+                                    <li><a class="dropdown-item" href="#" data-filter="vegetarian">Vegetarian</a></li>
+                                    <li><a class="dropdown-item" href="#" data-filter="popular">Popular</a></li>
+                                </ul>
+                            </div>
+                            <div class="dropdown">
+                                <button class="btn btn-secondary dropdown-toggle" type="button" id="sortDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-sort me-1"></i> Sort By
+                                </button>
+                                <ul class="dropdown-menu" aria-labelledby="sortDropdown">
+                                    <li><a class="dropdown-item" href="#" data-sort="popularity">Popularity</a></li>
+                                    <li><a class="dropdown-item" href="#" data-sort="price-low">Price: Low to High</a></li>
+                                    <li><a class="dropdown-item" href="#" data-sort="price-high">Price: High to Low</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="subcategory-products">
+                        <!-- Products will be dynamically inserted here -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="footer-title">Gourmet Delights</h5>
+                    <p>Experience the finest cuisine with our carefully crafted menu made from the freshest ingredients.</p>
+                    <div class="social-icons mt-3">
+                        <a href="https://www.facebook.com/share/15aQeyhZWV/"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.instagram.com/ibrahim_ssalah?igsh=aTg1aXRmODZtdWdt"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="https://wa.me/01112472715"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="#" data-page="home">Home</a>
+                        <a href="#" data-category="Fast Food & Meals">Fast Food</a>
+                        <a href="#" data-category="Main Dishes">Main Dishes</a>
+                        <a href="#" data-category="Drinks">Drinks</a>
+                        <a href="#" data-category="Extra">Extras</a>
+                        <a href="#" data-category="Desserts">Desserts</a>
+                        <a href="#" data-category="Soups">Soups</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="footer-title">Contact Us</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> [Insert the user's address here]</p>
+                    <p><i class="fas fa-phone me-2"></i> +01112472715</p>
+                    <p><i class="fas fa-envelope me-2"></i> ibrahimsalahfyzia@gmail.com</p>
+                    <p><i class="fas fa-clock me-2"></i> Open: 10:00 AM - 11:00 PM</p>
+                </div>
+            </div>
+            <hr class="my-4 bg-light">
+            <div class="text-center">
+                <p>&copy; 2023 Gourmet Delights. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+
+    <!-- Internal JavaScript -->
+    <script>
+        /* Single-file mode */
+        
+        // Menu data
+        const menuData = [
+            // Fast Food & Meals
+            {
+                id: "ff-borger-01",
+                name: "Classic Borger",
+                category: "Fast Food & Meals",
+                subcategory: "Borger",
+                price: 89,
+                priceDisplay: "89 EGP",
+                description: "Grilled beef patty, lettuce, cheddar, house sauce.",
+                image: "images/21.jpg",
+                alt: "Classic beef borger on bun",
+                tags: ["popular", "beef"],
+                vegetarian: false
+            },
+            {
+                id: "ff-borger-02",
+                name: "Cheese Borger",
+                category: "Fast Food & Meals",
+                subcategory: "Borger",
+                price: 99,
+                priceDisplay: "99 EGP",
+                description: "Beef patty with melted cheese, pickles, and special sauce.",
+                image: "images/3.jpg",
+                alt: "Cheese borger",
+                tags: ["cheese"],
+                vegetarian: false
+            },
+            {
+                id: "ff-borger-03",
+                name: "Veggie Borger",
+                category: "Fast Food & Meals",
+                subcategory: "Borger",
+                price: 85,
+                priceDisplay: "85 EGP",
+                description: "Plant-based patty with fresh vegetables and vegan sauce.",
+                image: "images/4.jpg",
+                alt: "Veggie borger",
+                tags: ["vegetarian"],
+                vegetarian: true
+            },
+            {
+                id: "ff-borger-03",
+                name: "Veggie Borger",
+                category: "Fast Food & Meals",
+                subcategory: "Borger",
+                price: 85,
+                priceDisplay: "85 EGP",
+                description: "Plant-based patty with fresh vegetables and vegan sauce.",
+                image: "images/5.avif",
+                alt: "Veggie borger",
+                tags: ["vegetarian"],
+                vegetarian: true
+            },
+            {
+                id: "ff-stipps-01",
+                name: "Clockers Stipps",
+                category: "Fast Food & Meals",
+                subcategory: "Clockers Stipps",
+                price: 65,
+                priceDisplay: "65 EGP",
+                description: "Crispy chicken strips served with dipping sauce.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Crispy chicken strips",
+                tags: ["chicken"],
+                vegetarian: false
+            },
+            {
+                id: "ff-stipps-02",
+                name: "Spicy Clockers Stipps",
+                category: "Fast Food & Meals",
+                subcategory: "Clockers Stipps",
+                price: 70,
+                priceDisplay: "70 EGP",
+                description: "Spicy chicken strips with ranch dipping sauce.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Spicy chicken strips",
+                tags: ["chicken", "spicy"],
+                vegetarian: false
+            },
+            {
+                id: "ff-glutarm-01",
+                name: "Fried Glutarm",
+                category: "Fast Food & Meals",
+                subcategory: "Fried Glutarm",
+                price: 75,
+                priceDisplay: "75 EGP",
+                description: "Golden fried gluten served with special sauce.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Fried gluten dish",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ff-glutarm-02",
+                name: "Crispy Glutarm",
+                category: "Fast Food & Meals",
+                subcategory: "Fried Glutarm",
+                price: 80,
+                priceDisplay: "80 EGP",
+                description: "Extra crispy gluten bites with sweet chili sauce.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Crispy gluten bites",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ff-pizza-01",
+                name: "Margherita Pizza",
+                category: "Fast Food & Meals",
+                subcategory: "Pizza",
+                price: 110,
+                priceDisplay: "110 EGP",
+                description: "Classic pizza with tomato sauce, mozzarella, and basil.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Margherita pizza",
+                tags: ["popular", "cheese"],
+                vegetarian: true
+            },
+            {
+                id: "ff-pizza-02",
+                name: "Pepperoni Pizza",
+                category: "Fast Food & Meals",
+                subcategory: "Pizza",
+                price: 120,
+                priceDisplay: "120 EGP",
+                description: "Classic pizza with pepperoni and mozzarella cheese.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Pepperoni pizza",
+                tags: ["popular"],
+                vegetarian: false
+            },
+            {
+                id: "ff-pizza-03",
+                name: "Vegetarian Pizza",
+                category: "Fast Food & Meals",
+                subcategory: "Pizza",
+                price: 115,
+                priceDisplay: "115 EGP",
+                description: "Pizza with mushrooms, bell peppers, onions, and olives.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Vegetarian pizza",
+                tags: ["vegetarian"],
+                vegetarian: true
+            },
+            {
+                id: "ff-sandwich-01",
+                name: "Club Sandwich",
+                category: "Fast Food & Meals",
+                subcategory: "Sandwiches",
+                price: 85,
+                priceDisplay: "85 EGP",
+                description: "Triple decker sandwich with turkey, bacon, lettuce, and tomato.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Club sandwich",
+                tags: [],
+                vegetarian: false
+            },
+            {
+                id: "ff-sandwich-02",
+                name: "Veggie Sandwich",
+                category: "Fast Food & Meals",
+                subcategory: "Sandwiches",
+                price: 75,
+                priceDisplay: "75 EGP",
+                description: "Fresh vegetables with hummus on multigrain bread.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Veggie sandwich",
+                tags: ["vegetarian"],
+                vegetarian: true
+            },
+            {
+                id: "ff-shawarma-01",
+                name: "Chicken Shawarma",
+                category: "Fast Food & Meals",
+                subcategory: "Shawanna",
+                price: 70,
+                priceDisplay: "70 EGP",
+                description: "Marinated chicken wrapped in pita bread with garlic sauce.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Chicken shawarma",
+                tags: ["popular"],
+                vegetarian: false
+            },
+            {
+                id: "ff-shawarma-02",
+                name: "Beef Shawarma",
+                category: "Fast Food & Meals",
+                subcategory: "Shawanna",
+                price: 80,
+                priceDisplay: "80 EGP",
+                description: "Marinated beef with tahini sauce in pita bread.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Beef shawarma",
+                tags: [],
+                vegetarian: false
+            },
+            
+            // Main Dishes
+            {
+                id: "md-kebba-01",
+                name: "Beef Kebba",
+                category: "Main Dishes",
+                subcategory: "Kebba",
+                price: 120,
+                priceDisplay: "120 EGP",
+                description: "Grilled minced meat with spices and herbs.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Beef kebba",
+                tags: [],
+                vegetarian: false
+            },
+            {
+                id: "md-kebba-02",
+                name: "Lamb Kebba",
+                category: "Main Dishes",
+                subcategory: "Kebba",
+                price: 130,
+                priceDisplay: "130 EGP",
+                description: "Grilled lamb with traditional spices and mint yogurt.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Lamb kebba",
+                tags: [],
+                vegetarian: false
+            },
+            {
+                id: "md-kefta-01",
+                name: "Spicy Kefta",
+                category: "Main Dishes",
+                subcategory: "Kefta",
+                price: 115,
+                priceDisplay: "115 EGP",
+                description: "Grilled meatballs with chili and spices.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Spicy kefta",
+                tags: ["spicy"],
+                vegetarian: false
+            },
+            {
+                id: "md-kefta-02",
+                name: "Herb Kefta",
+                category: "Main Dishes",
+                subcategory: "Kefta",
+                price: 110,
+                priceDisplay: "110 EGP",
+                description: "Meatballs with fresh herbs and mild spices.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Herb kefta",
+                tags: [],
+                vegetarian: false
+            },
+            {
+                id: "md-lasagna-01",
+                name: "Beef Lasagna",
+                category: "Main Dishes",
+                subcategory: "Lasagna",
+                price: 130,
+                priceDisplay: "130 EGP",
+                description: "Layered pasta with beef, cheese, and tomato sauce.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Beef lasagna",
+                tags: ["popular", "cheese"],
+                vegetarian: false
+            },
+            {
+                id: "md-lasagna-02",
+                name: "Vegetable Lasagna",
+                category: "Main Dishes",
+                subcategory: "Lasagna",
+                price: 125,
+                priceDisplay: "125 EGP",
+                description: "Layered pasta with vegetables and cheese sauce.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Vegetable lasagna",
+                tags: ["vegetarian"],
+                vegetarian: true
+            },
+            {
+                id: "md-pasta-01",
+                name: "Creamy Pasta",
+                category: "Main Dishes",
+                subcategory: "Pasta",
+                price: 95,
+                priceDisplay: "95 EGP",
+                description: "Pasta in creamy white sauce with mushrooms.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Creamy pasta",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "md-pasta-02",
+                name: "Bolognese Pasta",
+                category: "Main Dishes",
+                subcategory: "Pasta",
+                price: 100,
+                priceDisplay: "100 EGP",
+                description: "Pasta with rich meat sauce and parmesan cheese.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Bolognese pasta",
+                tags: [],
+                vegetarian: false
+            },
+            {
+                id: "md-rice-01",
+                name: "Rice with Vegetables",
+                category: "Main Dishes",
+                subcategory: "Rice Dishes",
+                price: 85,
+                priceDisplay: "85 EGP",
+                description: "Fragrant rice with vegetables and choice of protein.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Rice dish",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "md-rice-02",
+                name: "Chicken Rice",
+                category: "Main Dishes",
+                subcategory: "Rice Dishes",
+                price: 95,
+                priceDisplay: "95 EGP",
+                description: "Fragrant rice with grilled chicken and spices.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Chicken rice",
+                tags: [],
+                vegetarian: false
+            },
+            {
+                id: "md-seafood-01",
+                name: "Seafood Platter",
+                category: "Main Dishes",
+                subcategory: "Seafood Partner",
+                price: 150,
+                priceDisplay: "150 EGP",
+                description: "Assorted seafood grilled to perfection.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Seafood platter",
+                tags: ["popular"],
+                vegetarian: false
+            },
+            {
+                id: "md-seafood-02",
+                name: "Grilled Fish",
+                category: "Main Dishes",
+                subcategory: "Seafood Partner",
+                price: 140,
+                priceDisplay: "140 EGP",
+                description: "Fresh grilled fish with lemon butter sauce.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Grilled fish",
+                tags: [],
+                vegetarian: false
+            },
+            {
+                id: "md-steck-01",
+                name: "Beef Steak",
+                category: "Main Dishes",
+                subcategory: "Steck",
+                price: 180,
+                priceDisplay: "180 EGP",
+                description: "Juicy beef steak cooked to your preference.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Beef steak",
+                tags: [],
+                vegetarian: false
+            },
+            {
+                id: "md-steck-02",
+                name: "Ribeye Steck",
+                category: "Main Dishes",
+                subcategory: "Steck",
+                price: 200,
+                priceDisplay: "200 EGP",
+                description: "Premium ribeye steak with herb butter.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Ribeye steak",
+                tags: [],
+                vegetarian: false
+            },
+            
+            // Drinks
+            {
+                id: "dr-coffee-01",
+                name: "Cappuccino",
+                category: "Drinks",
+                subcategory: "Coffee",
+                price: 45,
+                priceDisplay: "45 EGP",
+                description: "Espresso with steamed milk and foam.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Cappuccino coffee",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "dr-coffee-02",
+                name: "Espresso",
+                category: "Drinks",
+                subcategory: "Coffee",
+                price: 35,
+                priceDisplay: "35 EGP",
+                description: "Strong black coffee served in a small cup.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Espresso coffee",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "dr-coffee-03",
+                name: "Latte",
+                category: "Drinks",
+                subcategory: "Coffee",
+                price: 50,
+                priceDisplay: "50 EGP",
+                description: "Espresso with steamed milk and light foam.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Latte coffee",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "dr-juice-01",
+                name: "Fresh Orange Juice",
+                category: "Drinks",
+                subcategory: "Fresh Juices",
+                price: 35,
+                priceDisplay: "35 EGP",
+                description: "Freshly squeezed orange juice.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Orange juice",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "dr-juice-02",
+                name: "Strawberry Juice",
+                category: "Drinks",
+                subcategory: "Fresh Juices",
+                price: 40,
+                priceDisplay: "40 EGP",
+                description: "Fresh strawberry juice with a hint of mint.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Strawberry juice",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "dr-militiatives-01",
+                name: "Militiatives Special",
+                category: "Drinks",
+                subcategory: "Militiatives",
+                price: 40,
+                priceDisplay: "40 EGP",
+                description: "Refreshing traditional drink.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Militiatives drink",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "dr-militiatives-02",
+                name: "Militiatives Mint",
+                category: "Drinks",
+                subcategory: "Militiatives",
+                price: 45,
+                priceDisplay: "45 EGP",
+                description: "Traditional drink with fresh mint flavor.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Militiatives mint drink",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "dr-smoothie-01",
+                name: "Berry Smoothie",
+                category: "Drinks",
+                subcategory: "Smoothies",
+                price: 50,
+                priceDisplay: "50 EGP",
+                description: "Mixed berries blended with yogurt.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Berry smoothie",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "dr-smoothie-02",
+                name: "Mango Smoothie",
+                category: "Drinks",
+                subcategory: "Smoothies",
+                price: 50,
+                priceDisplay: "50 EGP",
+                description: "Sweet mango blended with yogurt and honey.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Mango smoothie",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "dr-soft-01",
+                name: "Cola",
+                category: "Drinks",
+                subcategory: "Soft Drinks",
+                price: 25,
+                priceDisplay: "25 EGP",
+                description: "Chilled cola beverage.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Cola drink",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "dr-soft-02",
+                name: "Lemonade",
+                category: "Drinks",
+                subcategory: "Soft Drinks",
+                price: 30,
+                priceDisplay: "30 EGP",
+                description: "Freshly squeezed lemonade with mint.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Lemonade drink",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "dr-tea-01",
+                name: "Mint Tea",
+                category: "Drinks",
+                subcategory: "Tea",
+                price: 30,
+                priceDisplay: "30 EGP",
+                description: "Hot tea with fresh mint leaves.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Mint tea",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "dr-tea-02",
+                name: "Black Tea",
+                category: "Drinks",
+                subcategory: "Tea",
+                price: 25,
+                priceDisplay: "25 EGP",
+                description: "Traditional black tea served with sugar.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Black tea",
+                tags: [],
+                vegetarian: true
+            },
+            
+            // Extra
+            {
+                id: "ex-cheese-01",
+                name: "Cheese Sticks",
+                category: "Extra",
+                subcategory: "Cheese Files",
+                price: 55,
+                priceDisplay: "55 EGP",
+                description: "Crispy cheese sticks with dipping sauce.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Cheese sticks",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ex-cheese-02",
+                name: "Mozzarella Sticks",
+                category: "Extra",
+                subcategory: "Cheese Files",
+                price: 60,
+                priceDisplay: "60 EGP",
+                description: "Breaded mozzarella sticks with marinara sauce.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Mozzarella sticks",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ex-cabelaw-01",
+                name: "Cabelaw Salad",
+                category: "Extra",
+                subcategory: "Cabelaw",
+                price: 60,
+                priceDisplay: "60 EGP",
+                description: "Traditional side dish.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Cabelaw side dish",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ex-cabelaw-02",
+                name: "Spicy Cabelaw",
+                category: "Extra",
+                subcategory: "Cabelaw",
+                price: 65,
+                priceDisplay: "65 EGP",
+                description: "Traditional dish with a spicy twist.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Spicy cabelaw",
+                tags: ["spicy"],
+                vegetarian: true
+            },
+            {
+                id: "ex-fries-01",
+                name: "French Fries",
+                category: "Extra",
+                subcategory: "French Files",
+                price: 40,
+                priceDisplay: "40 EGP",
+                description: "Golden crispy fries with seasoning.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "French fries",
+                tags: ["popular"],
+                vegetarian: true
+            },
+            {
+                id: "ex-fries-02",
+                name: "Sweet Potato Fries",
+                category: "Extra",
+                subcategory: "French Files",
+                price: 45,
+                priceDisplay: "45 EGP",
+                description: "Crispy sweet potato fries with dipping sauce.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Sweet potato fries",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ex-garlic-01",
+                name: "Garlic Bread",
+                category: "Extra",
+                subcategory: "Garlic Bread",
+                price: 35,
+                priceDisplay: "35 EGP",
+                description: "Toasted bread with garlic butter.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Garlic bread",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ex-garlic-02",
+                name: "Cheesy Garlic Bread",
+                category: "Extra",
+                subcategory: "Garlic Bread",
+                price: 45,
+                priceDisplay: "45 EGP",
+                description: "Garlic bread topped with melted cheese.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Cheesy garlic bread",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ex-salad-01",
+                name: "Green Salad",
+                category: "Extra",
+                subcategory: "Green Salad",
+                price: 45,
+                priceDisplay: "45 EGP",
+                description: "Fresh greens with dressing.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Green salad",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ex-salad-02",
+                name: "Caesar Salad",
+                category: "Extra",
+                subcategory: "Green Salad",
+                price: 55,
+                priceDisplay: "55 EGP",
+                description: "Classic Caesar salad with croutons and parmesan.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Caesar salad",
+                tags: [],
+                vegetarian: false
+            },
+            {
+                id: "ex-mozzarella-01",
+                name: "Mozzarella Sticks",
+                category: "Extra",
+                subcategory: "Mozzarella Sacks",
+                price: 50,
+                priceDisplay: "50 EGP",
+                description: "Breaded mozzarella sticks with marinara sauce.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Mozzarella sticks",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ex-mozzarella-02",
+                name: "Mozzarella Balls",
+                category: "Extra",
+                subcategory: "Mozzarella Sacks",
+                price: 55,
+                priceDisplay: "55 EGP",
+                description: "Fried mozzarella balls with marinara sauce.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Mozzarella balls",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ex-onion-01",
+                name: "Onion Rings",
+                category: "Extra",
+                subcategory: "Onion Rings",
+                price: 45,
+                priceDisplay: "45 EGP",
+                description: "Crispy battered onion rings.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Onion rings",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ex-onion-02",
+                name: "Spicy Onion Rings",
+                category: "Extra",
+                subcategory: "Onion Rings",
+                price: 50,
+                priceDisplay: "50 EGP",
+                description: "Crispy onion rings with spicy seasoning.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Spicy onion rings",
+                tags: ["spicy"],
+                vegetarian: true
+            },
+            
+            // Desserts
+            {
+                id: "ds-waffle-01",
+                name: "Belgian Waffle",
+                category: "Desserts",
+                subcategory: "Waffles",
+                price: 65,
+                priceDisplay: "65 EGP",
+                description: "Crispy waffle with syrup and berries.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Belgian waffle",
+                tags: ["popular"],
+                vegetarian: true
+            },
+            {
+                id: "ds-waffle-02",
+                name: "Chocolate Waffle",
+                category: "Desserts",
+                subcategory: "Waffles",
+                price: 70,
+                priceDisplay: "70 EGP",
+                description: "Chocolate-infused waffle with chocolate sauce.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Chocolate waffle",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ds-tiramisu-01",
+                name: "Tiramisu",
+                category: "Desserts",
+                subcategory: "Tiramisu",
+                price: 70,
+                priceDisplay: "70 EGP",
+                description: "Classic Italian dessert with coffee flavor.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Tiramisu",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ds-tiramisu-02",
+                name: "Chocolate Tiramisu",
+                category: "Desserts",
+                subcategory: "Tiramisu",
+                price: 75,
+                priceDisplay: "75 EGP",
+                description: "Tiramisu with layers of chocolate and cream.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Chocolate tiramisu",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ds-pancake-01",
+                name: "Pancake Stack",
+                category: "Desserts",
+                subcategory: "Pancakes",
+                price: 60,
+                priceDisplay: "60 EGP",
+                description: "Fluffy pancakes with maple syrup.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Pancakes",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ds-pancake-02",
+                name: "Blueberry Pancakes",
+                category: "Desserts",
+                subcategory: "Pancakes",
+                price: 65,
+                priceDisplay: "65 EGP",
+                description: "Pancakes with fresh blueberries and syrup.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Blueberry pancakes",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ds-icecream-01",
+                name: "Vanilla Ice Cream",
+                category: "Desserts",
+                subcategory: "Ice Cream",
+                price: 45,
+                priceDisplay: "45 EGP",
+                description: "Creamy vanilla ice cream with toppings.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Vanilla ice cream",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ds-icecream-02",
+                name: "Chocolate Ice Cream",
+                category: "Desserts",
+                subcategory: "Ice Cream",
+                price: 45,
+                priceDisplay: "45 EGP",
+                description: "Rich chocolate ice cream with fudge sauce.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Chocolate ice cream",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ds-donut-01",
+                name: "Glazed Donut",
+                category: "Desserts",
+                subcategory: "Donuts",
+                price: 30,
+                priceDisplay: "30 EGP",
+                description: "Soft donut with sweet glaze.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Glazed donut",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ds-donut-02",
+                name: "Chocolate Donut",
+                category: "Desserts",
+                subcategory: "Donuts",
+                price: 35,
+                priceDisplay: "35 EGP",
+                description: "Donut with chocolate icing and sprinkles.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Chocolate donut",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ds-cookie-01",
+                name: "Chocolate Chip Cookie",
+                category: "Desserts",
+                subcategory: "Cookies",
+                price: 25,
+                priceDisplay: "25 EGP",
+                description: "Freshly baked cookie with chocolate chips.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Chocolate chip cookie",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ds-cookie-02",
+                name: "Oatmeal Cookie",
+                category: "Desserts",
+                subcategory: "Cookies",
+                price: 25,
+                priceDisplay: "25 EGP",
+                description: "Hearty oatmeal cookie with raisins.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Oatmeal cookie",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ds-cheesecake-01",
+                name: "New York Cheesecake",
+                category: "Desserts",
+                subcategory: "Cheesecake",
+                price: 75,
+                priceDisplay: "75 EGP",
+                description: "Creamy cheesecake with berry compote.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "New York cheesecake",
+                tags: ["popular"],
+                vegetarian: true
+            },
+            {
+                id: "ds-cheesecake-02",
+                name: "Chocolate Cheesecake",
+                category: "Desserts",
+                subcategory: "Cheesecake",
+                price: 80,
+                priceDisplay: "80 EGP",
+                description: "Rich chocolate cheesecake with ganache.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Chocolate cheesecake",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ds-brownie-01",
+                name: "Chocolate Brownie",
+                category: "Desserts",
+                subcategory: "Brownies",
+                price: 50,
+                priceDisplay: "50 EGP",
+                description: "Rich chocolate brownie with nuts.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Chocolate brownie",
+                tags: [],
+                vegetarian: true
+            },
+            {
+                id: "ds-brownie-02",
+                name: "Blondie",
+                category: "Desserts",
+                subcategory: "Brownies",
+                price: 50,
+                priceDisplay: "50 EGP",
+                description: "Vanilla brownie with white chocolate chips.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Blondie",
+                tags: [],
+                vegetarian: true
+            },
+            
+            // Soups
+            {
+                id: "sp-vegetable-01",
+                name: "Vegetable Soup",
+                category: "Soups",
+                subcategory: "Hot Soups",
+                price: 45,
+                priceDisplay: "45 EGP",
+                description: "Hearty vegetable soup with fresh herbs.",
+                image: "11.jpg",
+                alt: "Vegetable soup",
+                tags: ["vegetarian"],
+                vegetarian: true
+            },
+            {
+                id: "sp-chicken-01",
+                name: "Chicken Noodle Soup",
+                category: "Soups",
+                subcategory: "Hot Soups",
+                price: 50,
+                priceDisplay: "50 EGP",
+                description: "Classic chicken noodle soup with vegetables.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Chicken noodle soup",
+                tags: ["popular"],
+                vegetarian: false
+            },
+            {
+                id: "sp-tomato-01",
+                name: "Creamy Tomato Soup",
+                category: "Soups",
+                subcategory: "Hot Soups",
+                price: 40,
+                priceDisplay: "40 EGP",
+                description: "Creamy tomato soup with basil.",
+                image: "https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png",
+                alt: "Tomato soup",
+                tags: ["vegetarian"],
+                vegetarian: true
+            }
+        ];
+
+        // Category descriptions
+        const categoryDescriptions = {
+            "Fast Food & Meals": "Quick, delicious meals for when you're on the go or craving something satisfying.",
+            "Main Dishes": "Hearty, flavorful dishes that form the centerpiece of a memorable meal.",
+            "Drinks": "Refreshing beverages from coffees and teas to fresh juices and smoothies.",
+            "Extra": "Perfect sides and additions to complement your main course.",
+            "Desserts": "Sweet endings to your meal with our selection of decadent desserts and treats.",
+            "Soups": "Warm and comforting soups made with fresh ingredients and traditional recipes."
+        };
+
+        // App state
+        let currentState = {
+            page: 'home',
+            category: null,
+            subcategory: null,
+            filter: 'all',
+            sort: 'popularity'
+        };
+
+        // DOM Elements
+        const homePage = document.getElementById('home-page');
+        const menuPage = document.getElementById('menu-page');
+        const subcategoryListPage = document.getElementById('subcategory-list-page');
+        const subcategoryPage = document.getElementById('subcategory-page');
+        const categoryTitle = document.getElementById('category-title');
+        const categoryDescription = document.getElementById('category-description');
+        const breadcrumbCategoryList = document.getElementById('breadcrumb-category-list');
+        const subcategoryList = document.getElementById('subcategory-list');
+        const subcategoryTitle = document.getElementById('subcategory-title');
+        const breadcrumbCategory = document.getElementById('breadcrumb-category');
+        const breadcrumbSubcategory = document.getElementById('breadcrumb-subcategory');
+        const subcategoryProducts = document.getElementById('subcategory-products');
+        const viewMenuBtn = document.getElementById('view-menu-btn');
+        const backToHomeBtn = document.getElementById('back-to-home-btn');
+
+        // Initialize the application
+        function initApp() {
+            setupEventListeners();
+            handleInitialRoute();
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Navigation items
+            document.querySelectorAll('.nav-link[data-category]').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const category = e.target.getAttribute('data-category');
+                    navigateToCategory(category);
+                });
+            });
+
+            // Category explore buttons
+            document.querySelectorAll('a[data-category]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const category = e.target.getAttribute('data-category');
+                    navigateToCategory(category);
+                });
+            });
+
+            // Home navigation
+            document.querySelectorAll('a[data-page="home"]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    navigateToHome();
+                });
+            });
+
+            // Filter and sort dropdowns
+            document.querySelectorAll('.dropdown-item[data-filter]').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const filter = e.target.getAttribute('data-filter');
+                    applyFilter(filter);
+                });
+            });
+
+            document.querySelectorAll('.dropdown-item[data-sort]').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const sort = e.target.getAttribute('data-sort');
+                    applySort(sort);
+                });
+            });
+
+            // View menu button
+            viewMenuBtn.addEventListener('click', showMenuPage);
+            
+            // Back to home button
+            backToHomeBtn.addEventListener('click', navigateToHome);
+
+            // Browser navigation (back/forward)
+            window.addEventListener('popstate', (e) => {
+                if (e.state) {
+                    if (e.state.page === 'home') {
+                        showHomePage();
+                    } else if (e.state.page === 'menu') {
+                        showMenuPage();
+                    } else if (e.state.page === 'category') {
+                        showCategoryPage(e.state.category);
+                    } else if (e.state.page === 'subcategory') {
+                        showSubcategoryPage(e.state.category, e.state.subcategory);
+                    }
+                }
+            });
+        }
+
+        // Handle initial route
+        function handleInitialRoute() {
+            const hash = window.location.hash;
+            if (hash) {
+                const match = hash.match(/#\/menu\/([^/]+)\/(.+)/);
+                if (match && match.length === 3) {
+                    const category = decodeURIComponent(match[1]);
+                    const subcategory = decodeURIComponent(match[2]);
+                    showSubcategoryPage(category, subcategory);
+                    return;
+                }
+                
+                const categoryMatch = hash.match(/#\/menu\/([^/]+)/);
+                if (categoryMatch && categoryMatch.length === 2) {
+                    const category = decodeURIComponent(categoryMatch[1]);
+                    showCategoryPage(category);
+                    return;
+                }
+                
+                if (hash === '#/menu') {
+                    showMenuPage();
+                    return;
+                }
+            }
+            showHomePage();
+        }
+
+        // Navigation functions
+        function navigateToHome() {
+            history.pushState({ page: 'home' }, '', window.location.pathname);
+            showHomePage();
+        }
+        
+        function showMenuPage() {
+            history.pushState({ page: 'menu' }, '', '#/menu');
+            homePage.classList.add('d-none');
+            menuPage.classList.remove('d-none');
+            subcategoryListPage.classList.add('d-none');
+            subcategoryPage.classList.add('d-none');
+            currentState.page = 'menu';
+            
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+
+        function navigateToCategory(category) {
+            const encodedCategory = encodeURIComponent(category);
+            history.pushState(
+                { page: 'category', category }, 
+                '', 
+                `#/menu/${encodedCategory}`
+            );
+            showCategoryPage(category);
+        }
+
+        function navigateToSubcategory(category, subcategory) {
+            const encodedCategory = encodeURIComponent(category);
+            const encodedSubcategory = encodeURIComponent(subcategory);
+            history.pushState(
+                { page: 'subcategory', category, subcategory }, 
+                '', 
+                `#/menu/${encodedCategory}/${encodedSubcategory}`
+            );
+            showSubcategoryPage(category, subcategory);
+        }
+
+        function showHomePage() {
+            homePage.classList.remove('d-none');
+            menuPage.classList.add('d-none');
+            subcategoryListPage.classList.add('d-none');
+            subcategoryPage.classList.add('d-none');
+            currentState.page = 'home';
+            currentState.category = null;
+            currentState.subcategory = null;
+            
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+
+        function showCategoryPage(category) {
+            homePage.classList.add('d-none');
+            menuPage.classList.add('d-none');
+            subcategoryListPage.classList.remove('d-none');
+            subcategoryPage.classList.add('d-none');
+            
+            // Update state
+            currentState.page = 'category';
+            currentState.category = category;
+            currentState.subcategory = null;
+            
+            // Update UI
+            categoryTitle.textContent = category;
+            categoryDescription.textContent = categoryDescriptions[category] || "Explore our delicious offerings in this category.";
+            breadcrumbCategoryList.textContent = category;
+            
+            // Render subcategories
+            renderSubcategoriesForCategory(category);
+            
+            // Highlight active nav item
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('data-category') === category) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+
+        function showSubcategoryPage(category, subcategory) {
+            homePage.classList.add('d-none');
+            menuPage.classList.add('d-none');
+            subcategoryListPage.classList.add('d-none');
+            subcategoryPage.classList.remove('d-none');
+            
+            // Update state
+            currentState.page = 'subcategory';
+            currentState.category = category;
+            currentState.subcategory = subcategory;
+            
+            // Update UI
+            subcategoryTitle.textContent = subcategory;
+            breadcrumbCategory.textContent = category;
+            breadcrumbCategory.href = '#';
+            breadcrumbCategory.setAttribute('data-category', category);
+            breadcrumbSubcategory.textContent = subcategory;
+            
+            // Render products
+            renderProductsForSubcategory(category, subcategory);
+            
+            // Highlight active nav item
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('data-category') === category) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+
+        function getSubcategoriesForCategory(category) {
+            const subcategories = {};
+            menuData.forEach(item => {
+                if (item.category === category) {
+                    subcategories[item.subcategory] = true;
+                }
+            });
+            return Object.keys(subcategories);
+        }
+
+        function renderSubcategoriesForCategory(category) {
+            const subcategories = getSubcategoriesForCategory(category);
+            
+            // Clear existing subcategories
+            subcategoryList.innerHTML = '';
+            
+            // Render subcategories
+            subcategories.forEach(subcategory => {
+                const subcategoryCard = createSubcategoryCard(category, subcategory);
+                subcategoryList.appendChild(subcategoryCard);
+            });
+        }
+
+        function createSubcategoryCard(category, subcategory) {
+            const card = document.createElement('a');
+            card.href = '#';
+            card.className = 'subcategory-card';
+            card.setAttribute('data-category', category);
+            card.setAttribute('data-subcategory', subcategory);
+            
+            // Use placeholder image for all subcategories
+            const imageUrl = 'https://i.supaimg.com/6d80314e-a25f-41ed-9b4b-4d2a35690bf9.png';
+            
+            card.innerHTML = `
+                <img src="${imageUrl}" alt="${subcategory}">
+                <div class="card-body">
+                    <h5 class="card-title">${subcategory}</h5>
+                </div>
+            `;
+            
+            card.addEventListener('click', (e) => {
+                e.preventDefault();
+                navigateToSubcategory(category, subcategory);
+            });
+            
+            return card;
+        }
+
+        function renderProductsForSubcategory(category, subcategory) {
+            // Filter products by category and subcategory
+            let products = menuData.filter(item => 
+                item.category === category && item.subcategory === subcategory
+            );
+            
+            // Apply current filter
+            if (currentState.filter === 'vegetarian') {
+                products = products.filter(item => item.vegetarian);
+            } else if (currentState.filter === 'popular') {
+                products = products.filter(item => item.tags.includes('popular'));
+            }
+            
+            // Apply current sort
+            if (currentState.sort === 'price-low') {
+                products.sort((a, b) => a.price - b.price);
+            } else if (currentState.sort === 'price-high') {
+                products.sort((a, b) => b.price - a.price);
+            } else {
+                // Default: popularity (items with popular tag first)
+                products.sort((a, b) => {
+                    const aPopular = a.tags.includes('popular');
+                    const bPopular = b.tags.includes('popular');
+                    if (aPopular && !bPopular) return -1;
+                    if (!aPopular && bPopular) return 1;
+                    return 0;
+                });
+            }
+            
+            // Clear existing products
+            subcategoryProducts.innerHTML = '';
+            
+            // Render products
+            if (products.length === 0) {
+                subcategoryProducts.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="fas fa-search fa-3x mb-3 text-muted"></i>
+                        <h3>No products found</h3>
+                        <p>Try adjusting your filters to see more results.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            products.forEach(product => {
+                const productCard = createProductCard(product);
+                subcategoryProducts.appendChild(productCard);
+            });
+        }
+
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div class="card h-100">
+                    ${product.image ? 
+                        `<img src="${product.image}" class="card-img-top" alt="${product.alt}" loading="lazy">` : 
+                        `<div class="placeholder-img"><i class="fas fa-image"></i></div>`
+                    }
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">${product.name}</h5>
+                        <p class="card-text flex-grow-1">${product.description}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <div class="price">${product.priceDisplay}</div>
+                            <button class="btn btn-add">Add to Order</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Add ripple effect to the button
+            const addButton = card.querySelector('.btn-add');
+            addButton.addEventListener('click', createRipple);
+            
+            return card;
+        }
+
+        function applyFilter(filter) {
+            currentState.filter = filter;
+            renderProductsForSubcategory(currentState.category, currentState.subcategory);
+            
+            // Update filter dropdown text
+            const filterDropdown = document.getElementById('filterDropdown');
+            let filterText = 'Filters';
+            if (filter === 'vegetarian') filterText = 'Vegetarian';
+            else if (filter === 'popular') filterText = 'Popular';
+            filterDropdown.innerHTML = `<i class="fas fa-filter me-1"></i> ${filterText}`;
+        }
+
+        function applySort(sort) {
+            currentState.sort = sort;
+            renderProductsForSubcategory(currentState.category, currentState.subcategory);
+            
+            // Update sort dropdown text
+            const sortDropdown = document.getElementById('sortDropdown');
+            let sortText = 'Sort By';
+            if (sort === 'price-low') sortText = 'Price: Low to High';
+            else if (sort === 'price-high') sortText = 'Price: High to Low';
+            else if (sort === 'popularity') sortText = 'Popularity';
+            sortDropdown.innerHTML = `<i class="fas fa-sort me-1"></i> ${sortText}`;
+        }
+
+        // Ripple effect for buttons
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement("span");
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - button.getBoundingClientRect().left - radius}px`;
+            circle.style.top = `${event.clientX - button.getBoundingClientRect().top - radius}px`;
+            circle.classList.add("ripple");
+
+            const ripple = button.getElementsByClassName("ripple")[0];
+            if (ripple) {
+                ripple.remove();
+            }
+
+            button.appendChild(circle);
+            
+            // Here you would typically add the product to cart
+            // For now, we'll just show a temporary confirmation
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-check me-1"></i> Added';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.disabled = false;
+            }, 1500);
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
